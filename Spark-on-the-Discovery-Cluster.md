@@ -2,6 +2,8 @@ We use [Apache Spark](https://spark.apache.org/) to run batch jobs and interacti
 
 The [discovery cluster](http://www.northeastern.edu/rc/) run by Research Computing uses IBM's Platform LSF and, soon, Slurm. This page documents setting up a standalone Spark cluster.
 
+## Setting up a standalone Spark cluster
+
 The first step is to add the current spark executable to your path. At the moment, we're using version 1.6.2:
 ```
 $ export PATH=/home/dasmith/src/spark-1.6.2-bin-without-hadoop/bin:$PATH
@@ -50,3 +52,15 @@ JOBID   USER    STAT  QUEUE      FROM_HOST   EXEC_HOST   JOB_NAME   SUBMIT_TIME
 885033  dasmith PEND  ser-par-10 compute-0-0             *spark[19] Aug  1 11:36
 885033  dasmith PEND  ser-par-10 compute-0-0             *spark[20] Aug  1 11:36
 ```
+This shows that nine works out of 20 have acquired the resources to run. Others will start as slots become available. By default, there are running on the `ser-par-10g` queue, which limits jobs to 24 hours.
+
+## Shutting down your Spark cluster
+
+At present, you need to kill the master and the workers separately. Use the LSF `bkill` command to kill the worker jobs. For instance, in the `bjobs` listing above, the workers all shared job number 885033 in the first column. All you need to do is run `bkill 885033`.
+
+To kill the master, if you are still logged into the original interactive shell, you can run `jobs` to see local background jobs. For example:
+```
+$ jobs
+[1]+  Running                 "$sbin"/run-master.sh &
+```
+Simply run `kill %1` to kill it. If you've already logged out of the interactive shell, use `bkill` to kill the remaining process if necessary.
