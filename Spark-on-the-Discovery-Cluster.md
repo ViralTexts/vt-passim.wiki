@@ -20,7 +20,9 @@ Once you're logged into the interactive shell, run the following script to start
 ```
 $ source saspark-c16.sh
 ```
-If you run this script with `source' as above, your environment will contain the additional variable
+Importantly, you should run this command in a directory (1) where you have write privileges and (2) that is accessible to all nodes on the cluster, such as your /home and /scratch directories.
+
+If you run this script with `source' as above, your environment will now contain the additional variable
 ```
 SPARK_SUBMIT_ARGS=--master spark://compute-0-001:7077 --driver-memory 80G --executor-memory 80G
 ```
