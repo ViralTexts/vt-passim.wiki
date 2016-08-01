@@ -1,0 +1,52 @@
+We use [Apache Spark](https://spark.apache.org/) to run batch jobs and interactive exploration of large datasets.
+
+The [discovery cluster](http://www.northeastern.edu/rc/) run by Research Computing uses IBM's Platform LSF and, soon, Slurm. This page documents setting up a standalone Spark cluster.
+
+The first step is to add the current spark executable to your path. At the moment, we're using version 1.6.2:
+```
+$ export PATH=/home/dasmith/src/spark-1.6.2-bin-without-hadoop/bin:$PATH
+```
+For convenience, you should put this line (without the `$` shell prompt) in `.bash_profile` in your home directory.
+
+Then, request an interactive node for the spark master and driver programs:
+```
+$ bsub -n 2 -Is -q interactive-10g -R 'mem>96000' /bin/bash
+```
+You might choose to use other queues, such as `largemem-10g` or `ht-10g`, if `interactive-10g` is full.
+
+Once you're logged into the interactive shell, run the following script to start the standalone spark cluster:
+```
+$ source saspark-c16.sh
+```
+If you run this script with `source' as above, your environment will contain the additional variable
+```
+SPARK_SUBMIT_ARGS=--master spark://compute-0-001:7077 --driver-memory 80G --executor-memory 80G
+```
+which will be useful in invoking programs to connect to your cluster. The `--master` argument will be automatically set to whatever interactive machine you invoke it from.
+
+You can run `bjobs` to see when your cluster nodes have started to run. For example
+```
+$ bjobs 
+JOBID   USER    STAT  QUEUE      FROM_HOST   EXEC_HOST   JOB_NAME   SUBMIT_TIME
+885018  dasmith RUN   interactiv discovery2  2*compute-0 /bin/bash  Aug  1 11:08
+885033  dasmith RUN   ser-par-10 compute-0-0 16*compute- saspark[1] Aug  1 11:36
+885033  dasmith RUN   ser-par-10 compute-0-0 16*compute- saspark[2] Aug  1 11:36
+885033  dasmith RUN   ser-par-10 compute-0-0 16*compute- saspark[3] Aug  1 11:36
+885033  dasmith RUN   ser-par-10 compute-0-0 16*compute- saspark[4] Aug  1 11:36
+885033  dasmith RUN   ser-par-10 compute-0-0 16*compute- saspark[5] Aug  1 11:36
+885033  dasmith RUN   ser-par-10 compute-0-0 16*compute- saspark[6] Aug  1 11:36
+885033  dasmith RUN   ser-par-10 compute-0-0 16*compute- saspark[7] Aug  1 11:36
+885033  dasmith RUN   ser-par-10 compute-0-0 16*compute- saspark[8] Aug  1 11:36
+885033  dasmith RUN   ser-par-10 compute-0-0 16*compute- saspark[9] Aug  1 11:36
+885033  dasmith PEND  ser-par-10 compute-0-0             *spark[10] Aug  1 11:36
+885033  dasmith PEND  ser-par-10 compute-0-0             *spark[11] Aug  1 11:36
+885033  dasmith PEND  ser-par-10 compute-0-0             *spark[12] Aug  1 11:36
+885033  dasmith PEND  ser-par-10 compute-0-0             *spark[13] Aug  1 11:36
+885033  dasmith PEND  ser-par-10 compute-0-0             *spark[14] Aug  1 11:36
+885033  dasmith PEND  ser-par-10 compute-0-0             *spark[15] Aug  1 11:36
+885033  dasmith PEND  ser-par-10 compute-0-0             *spark[16] Aug  1 11:36
+885033  dasmith PEND  ser-par-10 compute-0-0             *spark[17] Aug  1 11:36
+885033  dasmith PEND  ser-par-10 compute-0-0             *spark[18] Aug  1 11:36
+885033  dasmith PEND  ser-par-10 compute-0-0             *spark[19] Aug  1 11:36
+885033  dasmith PEND  ser-par-10 compute-0-0             *spark[20] Aug  1 11:36
+```
