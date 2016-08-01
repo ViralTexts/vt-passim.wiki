@@ -1,0 +1,1 @@
+This wiki documents the data and processes for [Viral Texts](http://viraltexts.org/) and other text reuse projects at Northeastern's [NULab for Texts, Maps, and Networks](http://www.northeastern.edu/nulab/).
