@@ -20,7 +20,7 @@ Once you're logged into the interactive shell, run the following script to start
 ```
 $ source saspark-c16.sh
 ```
-Importantly, you should run this command in a directory (1) where you have write privileges and (2) that is accessible to all nodes on the cluster, such as your /home and /scratch directories.
+Importantly, you should run this command in a directory (1) where you have write privileges and (2) that is accessible to all nodes on the cluster, such as your /home and /scratch directories. This will allow all the worker processes on different machines to write their logs and scratch files to a common location, by default a random subdirectory called something like `tmp.XXXXX` in the current directory. After you stop the standalone cluster, as described below, you can remove this temporary directory.
 
 If you run this script with `source' as above, your environment will now contain the additional variable
 ```
@@ -88,3 +88,5 @@ $ jobs
 [1]+  Running                 "$sbin"/run-master.sh &
 ```
 Simply run `kill %1` to kill it. If you've already logged out of the interactive shell, use `bkill` to kill the remaining process if necessary.
+
+Finally, you can remove the temporary `tmp.XXXXX` directory, located in the directory where you started the spark cluster, unless you want to refer to it for debugging.
