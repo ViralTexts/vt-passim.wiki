@@ -54,6 +54,28 @@ JOBID   USER    STAT  QUEUE      FROM_HOST   EXEC_HOST   JOB_NAME   SUBMIT_TIME
 ```
 This shows that nine works out of 20 have acquired the resources to run. Others will start as slots become available. By default, there are running on the `ser-par-10g` queue, which limits jobs to 24 hours.
 
+## Submitting jobs to the Spark cluster
+
+Once at least some workers are running&mdash;you don't need to wait for them all&mdash;you can submit jobs. For example, you could start up an interactive spark scala shell
+```
+$ spark-shell $SPARK_SUBMIT_ARGS
+```
+or python shell
+```
+$ pyspark $SPARK_SUBMIT_ARGS
+```
+(I should add something about R sessions here, as well.)
+
+For batch jobs, you'll use `spark-submit`, or some other script that wraps it. (For utility scripts such as `passim`, `vtrun`, or `pretty-cluster.sh`, see other documentation on this site.) In general, you can submit JVM classes, compiled from scala or java, like so:
+```
+$ spark-submit $SPARK_SUBMIT_ARGS --class vtpassim.MetsAlto SRC_PATH/target/scala-2.10/vtpassim_2.10-0.1.0.jar other arguments
+```
+
+To submit python scripts, you would run something like:
+```
+$ spark-submit $SPARK_SUBMIT_ARGS script.py other arguments
+```
+
 ## Shutting down your Spark cluster
 
 At present, you need to kill the master and the workers separately. Use the LSF `bkill` command to kill the worker jobs. For instance, in the `bjobs` listing above, the workers all shared job number 885033 in the first column. All you need to do is run `bkill 885033`.
