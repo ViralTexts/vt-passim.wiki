@@ -8,7 +8,15 @@ The first step is to add the current spark executable to your path. At the momen
 ```
 $ export PATH=/home/dasmith/src/spark-1.6.2-bin-without-hadoop/bin:$PATH
 ```
-For convenience, you should put this line (without the `$` shell prompt) in `.bash_profile` in your home directory.
+For convenience, you should put this line (without the `$` shell prompt) in `.bashrc` in your home directory. Also, put the following lines in your `.bashrc`:
+```
+module load gnu-4.4-compilers
+module load platform-mpi
+module load gnu-4.8.1-compilers
+module load fftw-3.3.3
+module load oracle_java_1.8u60
+module load hadoop-2.4.1
+```
 
 Then, request an interactive node for the spark master and driver programs:
 ```
