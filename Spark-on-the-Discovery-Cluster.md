@@ -28,7 +28,7 @@ Once you're logged into the interactive shell, run the following script to start
 ```
 $ source saspark-c16.sh
 ```
-Importantly, you should run this command in a directory (1) where you have write privileges and (2) that is accessible to all nodes on the cluster, such as your /home and /scratch directories. This will allow all the worker processes on different machines to write their logs and scratch files to a common location, by default a random subdirectory called something like `tmp.XXXXX` in the current directory. After you stop the standalone cluster, as described below, you can remove this temporary directory.
+Importantly, you should run this command in a directory (1) where you have write privileges and (2) that is accessible to all nodes on the cluster, such as your /gss_gpfs_scratch or /scratch directories. (Your /home directory appears to be a bad location, since NFS will suffer under the load.) This will allow all the worker processes on different machines to write their logs and scratch files to a common location, by default a random subdirectory called something like `tmp.XXXXX` in the current directory. After you stop the standalone cluster, as described below, you can remove this temporary directory.
 
 If you run this script with `source' as above, your environment will now contain the additional variable
 ```
