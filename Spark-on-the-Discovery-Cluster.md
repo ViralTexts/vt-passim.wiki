@@ -10,6 +10,7 @@ $ export PATH=/home/dasmith/src/spark-2.0.0-bin-without-hadoop/bin:$PATH
 ```
 For convenience, you should put this line (without the `$` shell prompt) in `.bashrc` in your home directory. Also, put the following lines in your `.bashrc`:
 ```
+module load slurm-14.11.8
 module load gnu-4.4-compilers
 module load platform-mpi
 module load gnu-4.8.1-compilers
