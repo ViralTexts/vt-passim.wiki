@@ -21,9 +21,9 @@ module load slurm-14.11.8
 
 Then, request an interactive node for the spark master and driver programs:
 ```
-$ srun --pty -p interactive-10g /bin/bash
+$ srun --pty -p ser-par-10g /bin/bash
 ```
-You might choose to use other queues, such as `ht-10g`, if `interactive-10g` is full.
+You might choose to use other queues, such as `ser-par-10g-2`, if `ser-par-10g` is full.
 
 Once you're logged into the interactive shell, run the following script to start the standalone spark cluster:
 ```
