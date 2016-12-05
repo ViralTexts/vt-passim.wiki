@@ -18,11 +18,11 @@ Nineteenth-century newspapers with deduplicated series in `hdfs://discovery3:900
 
 ## Clustering Output
 
-One output, with some buggy Gale series information, in `hdfs://discovery3:9000/user/dasmith/runs/c19-20161123-a50-o08/out.parquet`
+Latest output (with fixed Gale) in `hdfs://discovery3:9000/user/dasmith/runs/c19-20161201-a50-o08/out.parquet`
 
-Joined with metadata in `hdfs://discovery3:9000/user/dasmith/runs/c19-20161123-a50-o08/pretty.parquet`.
+The same, joined with metadata: `hdfs://discovery3:9000/user/dasmith/runs/c19-20161201-a50-o08/pretty.parquet`
 
-In CSV format `/home/dasmith/work/corpora/ca/c19-20161123-a50-o08/pretty.csv`
+The same, in CSV format: `/home/dasmith/work/corpora/ca/c19-20161201-a50-o08/pretty.csv`
 
 
 
