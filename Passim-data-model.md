@@ -1,16 +1,16 @@
 This document discusses the data model for passim input and output.  Some fields are required, others are optional, and others are conventional.
 
-In what follows, we generically discuss *records* and *fields*.  Concretely, we may store data in Parquet, JSON, CSV, XML, or other formats supported by [Apache Spark](http://spark.apache.org).
+In what follows, we generically discuss **records** and **fields**.  Concretely, we may store data in Parquet, JSON, CSV, XML, or other formats supported by [Apache Spark](http://spark.apache.org).
 
 ## Structuring Input Data
 
-Passim takes as input a sequence of *documents* containing various fields.  Some of these fields are required, some are used if present, and some are simply along for the ride.  In this section, we discuss the data model for passim input with particular application to newspapers.
+Passim takes as input a sequence of **documents** containing various fields.  Some of these fields are required, some are used if present, and some are simply along for the ride.  In this section, we discuss the data model for passim input with particular application to newspapers.
 
 Different collections will be divided into documents in different ways.  The [Chronicling America](chroniclingamerica.loc.gov) collection is a series of pages, whereas the [Trove newspaper collection](trove.nla.gov.au/newspaper) is segmented into articles.  We have tried to use the most granular segmentation that allows documents to be *exchangeable*.
 
-Passim *requires* only two fields is a set of documents, each with a unique identifier `id` and some text in `text`.  The `text` field has XML semantics, so special characters such as ampersand and less-than should be escaped as entities `&amp;`, `&lt;`, and so on.  XML elements will be ignored by passim and passed through to the output.  The literal names of these fields may be changed from their defaults with the `--id` and `--text` command line options.
+Passim **requires** only two fields is a set of documents, each with a unique identifier `id` and some text in `text`.  The `text` field has XML semantics, so special characters such as ampersand and less-than should be escaped as entities `&amp;`, `&lt;`, and so on.  XML elements will be ignored by passim and passed through to the output.  The literal names of these fields may be changed from their defaults with the `--id` and `--text` command line options.
 
-If present, passim *interprets* a few other fields, including:
+If present, passim **interprets** a few other fields, including:
    * `series`: Passim will not align documents sharing the same series.  This allows you to avoid wading through repeated mastheads and advertisements in newspapers in the same series or running heads in the same book.  The name of this field may be changed with the `--group` command-line option.
    * `date`: If present, passim interprets this field as a string and uses it to sort reprints in each output cluster.
    * `pages`: This field contains standoff markup to map spans in the `text` field to physical pages and regions on page images.  Passim uses this field to calculate the bounding box(es) of reprinted passages.
