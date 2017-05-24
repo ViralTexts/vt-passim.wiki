@@ -16,10 +16,17 @@ If present, passim *interprets* a few other fields, including:
 
 Passim passes all other fields unchanged into the output.  If, for example, we are working with Trove, which has a `category` field with values like ``Advertisement'' and ``News'', then every passage in the output from Trove would have a `category` field.
 
-As we merge data from several sources, the number of fields in passim's input (and thus output) will tend to increased as we take the union of the fields in the constituent sources.  The Trove collection has `category`; the Gale collections have `altSource` (for a tagline indicating the exchange paper) and `heading` (for the headline); and so on.
+As we merge data from several sources, the number of fields in passim's input (and thus output) will tend to increased as we take the union of the fields in the constituent sources.  The Trove collection has `category`; the Gale collections have `altSource` (for a tagline indicating the exchange paper) and `heading` (for the headline); and so on.  If a field in passim's input or output is not mentioned in this document, it probably came from one of the source collections.
 
 We should note that we might not want all available metadata to be attached to be carried along in the text corpus.  The place of publication of a newspaper, for example, more naturally belongs to a newspaper series as a whole---or, in unsettled times, to individual issues of that newspapers---than it does to each page or article.  We might therefore prefer to associate documents with foreign keys, such as `series` or `issue`, so that we can join passim's input, or output, with appropriate metadata as needed.
 
-### Conventional Structure for Newspapers
+### Conventional Structural Metadata for Newspapers
 
-While very few fields are required by passim, we may, as we suggested above, wish to associate more structural metadata with each document in order to support later analysis.
+While very few fields are required by passim, we may, as we suggested above, wish to associate more structural metadata with each document in order to support later analysis.  When importing newspapers from various sources, we have included the following conventional fields:
+   * `issue`: All pages, or articles, in the same issue should share this key.  For consistency, this field is present even when the document is the whole issue, as for unsegmented magazine issues in the Making of America collection.
+   * `seq`: This is an integer that allows us to recover the ordering of pages or articles within an issue.
+   * `ed`: This field is a string the allows us to order multiple issues of the same newspaper on the same date.
+   * `series`: As noted above, all documents in the same newspaper series should share this key.  Library catalogs tend to be very ``splitty'', creating new series whenever a newspaper changes its title, e.g., by prepending ``The'' to its name.  In most cases, the precise granularity of series will not affect passim's output too drastically and can be explored after the fact.
+
+## Passim's Cluster Output
+
