@@ -1,5 +1,7 @@
 This document discusses the data model for passim input and output.  Some fields are required, others are optional, and others are conventional.
 
+In what follows, we generically discuss *records* and *fields*.  Concretely, we may store data in Parquet, JSON, CSV, XML, or other formats supported by [Apache Spark](http://spark.apache.org).
+
 ## Structuring Input Data
 
 Passim takes as input a sequence of *documents* containing various fields.  Some of these fields are required, some are used if present, and some are simply along for the ride.  In this section, we discuss the data model for passim input with particular application to newspapers.
@@ -29,4 +31,19 @@ While very few fields are required by passim, we may, as we suggested above, wis
    * `series`: As noted above, all documents in the same newspaper series should share this key.  Library catalogs tend to be very ``splitty'', creating new series whenever a newspaper changes its title, e.g., by prepending ``The'' to its name.  In most cases, the precise granularity of series will not affect passim's output too drastically and can be explored after the fact.
 
 ## Passim's Cluster Output
+
+By default, passim outputs a set of clusters of reprinted passages.  While the passages are grouped into clusters, the concrete output is a flat series of records, which are easier to manage than nested or relational data, especially when not much data is associated with the clusters as such rather than their constituent passages.
+
+As noted above, passim passes many input fields unchanged into the output.  New or changed fields include:
+   * `cluster` is a long integer uniquely identifies the cluster.
+   * `size` is an integer count of the number of passages in the cluster.  It is a convenience field that allows us to sort clusters in descending order of size.
+   * `uid` is a long integer unique key computed from the input `id` field, which is preserved unchanged.  It is used for internal passim computations and is present in the output for debugging purposes.
+   * `text` is a substring of the input `text` field that contains the reused passage.
+   * `begin` is the character offset into the input `text` where the reused passage begins.
+   * `end` is the character offset into the input `text` where the reused passage ends.
+   * `pages` is an array of pages and bounding boxes on those pages corresponding to the reused passage.
+   * `locs` is an array of canonical citations corresponding to the reused passage.
+
+Since CSV files cannot portably represent nested arrays, we currently in postprocessing select the _first_ entries in `pages` and `locs` when producing CSV output.
+
 
