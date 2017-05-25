@@ -11,10 +11,10 @@ Different collections will be divided into documents in different ways.  The [Ch
 Passim **requires** only two fields is a set of documents, each with a unique identifier `id` and some text in `text`.  The `text` field has XML semantics, so special characters such as ampersand and less-than should be escaped as entities `&amp;`, `&lt;`, and so on.  XML elements will be ignored by passim and passed through to the output.  The literal names of these fields may be changed from their defaults with the `--id` and `--text` command line options.
 
 If present, passim **interprets** a few other fields, including:
-   * `series`: Passim will not align documents sharing the same series.  This allows you to avoid wading through repeated mastheads and advertisements in newspapers in the same series or running heads in the same book.  The name of this field may be changed with the `--group` command-line option.
-   * `date` if present is interpreted as a string and used to sort reprints in each output cluster.
-   * `pages` contains standoff markup to map spans in the `text` field to physical pages and regions on page images.  Passim uses this field to calculate the bounding box(es) of reprinted passages.
-   * `locs` contains standoff markup to maps spans in the `text` field to locations in a canonical citation scheme such as Bible book, chapter, and verse, Stephanus pages of Plato, etc.
+* `series` groups documents with a similar source.  Passim will not align documents sharing the same series.  This allows you to avoid wading through repeated mastheads and advertisements in newspapers in the same series or running heads in the same book.  The name of this field may be changed with the `--group` command-line option.
+* `date` if present is interpreted as a string and used to sort reprints in each output cluster.
+* `pages` contains standoff markup to map spans in the `text` field to physical pages and regions on page images.  Passim uses this field to calculate the bounding box(es) of reprinted passages.
+* `locs` contains standoff markup to maps spans in the `text` field to locations in a canonical citation scheme such as Bible book, chapter, and verse, Stephanus pages of Plato, etc.
 
 Passim passes all other fields unchanged into the output.  If, for example, we are working with Trove, which has a `category` field with values like "Advertisement" and "News", then every passage in the output from Trove would have a `category` field.
 
