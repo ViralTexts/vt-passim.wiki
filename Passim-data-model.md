@@ -13,7 +13,7 @@ Passim **requires** only two fields is a set of documents, each with a unique id
 If present, passim **interprets** a few other fields, including:
 * `series` groups documents with a similar source.  Passim will not align documents sharing the same series.  This allows you to avoid wading through repeated mastheads and advertisements in newspapers in the same series or running heads in the same book.  The name of this field may be changed with the `--group` command-line option.
 * `date` if present is interpreted as a string and used to sort reprints in each output cluster.
-* `pages` contains standoff markup to map spans in the `text` field to physical pages and regions on page images.  Passim uses this field to calculate the bounding box(es) of reprinted passages.
+* `pages` contains standoff markup to map spans in the `text` field to physical pages and regions on page images.  Passim uses this field to calculate the bounding box(es) of reprinted passages.  See the section on [Page Region Annotations] below.
 * `locs` contains standoff markup to maps spans in the `text` field to locations in a canonical citation scheme such as Bible book, chapter, and verse, Stephanus pages of Plato, etc.
 
 Passim passes all other fields unchanged into the output.  If, for example, we are working with Trove, which has a `category` field with values like "Advertisement" and "News", then every passage in the output from Trove would have a `category` field.
@@ -29,6 +29,19 @@ While very few fields are required by passim, we may, as we suggested above, wis
    * `seq`: This is an integer that allows us to recover the ordering of pages or articles within an issue.
    * `ed`: This field is a string the allows us to order multiple issues of the same newspaper on the same date.
    * `series`: As noted above, all documents in the same newspaper series should share this key.  Library catalogs tend to be very "splitty", creating new series whenever a newspaper changes its title, e.g., by prepending "The" to its name.  In most cases, the precise granularity of series will not affect passim's output too drastically and can be explored after the fact.
+
+### Page Region Annotations
+
+Documents may document their extent on physical pages with the `pages` field.  This is an array of `Page` regions with the following schema:
+```
+case class Coords(x: Int, y: Int, w: Int, h: Int, b: Int)
+
+case class Region(start: Int, length: Int, coords: Coords)
+
+case class Page(id: String, seq: Int, width: Int, height: Int, dpi: Int, regions: Array[Region])
+```
+
+The `start` and `length` fields in the `Region` record indicate character offsets into the document `text` field.x
 
 ## Cluster Output
 
