@@ -59,4 +59,4 @@ As noted above, passim passes many input fields unchanged into the output.  New 
    * `pages` is an array of pages and bounding boxes on those pages corresponding to the reused passage.
    * `locs` is an array of canonical citations corresponding to the reused passage.
 
-Since CSV files cannot portably represent nested arrays, we currently in postprocessing select the _first_ entries in `pages` and `locs` when producing CSV output.
+Since CSV files cannot portably represent nested arrays, we currently in postprocessing CSV for output select the _first_ entries in `pages` and flatten the bounding box to the fields `p1x`, `p1y`, `p1w`, and `p1h`, for the upper-left (x,y) position, width, and height.
