@@ -4,11 +4,11 @@ The [discovery cluster](http://www.northeastern.edu/rc/) run by Research Computi
 
 ## Setting up a standalone Spark cluster
 
-The first step is to add the current spark executable to your path. At the moment, we're using version 2.0.0:
+The first step is to add the current spark executable to your path. I've created an alias to track the current stable version:
 ```
-$ export PATH=/home/dasmith/src/spark-2.0.0-bin-without-hadoop/bin:$PATH
+$ export PATH=/home/dasmith/src/spark/bin:$PATH
 ```
-For convenience, you should put this line (without the `$` shell prompt) in `.bashrc` in your home directory. Also, put the following lines in your `.bashrc`:
+For convenience, you should put this line (without the `$` shell prompt) in `.bashrc` in your home directory. Also, put the following lines in your `.bashrc` to load required dependencies:
 ```
 module load gnu-4.4-compilers
 module load platform-mpi
@@ -19,100 +19,103 @@ module load hadoop-2.4.1
 module load slurm-14.11.8
 ```
 
-Then, request an interactive node for the spark master and driver programs:
+Then, start up a cluster of spark workers and a master node with:
 ```
-$ srun --pty -p ser-par-10g /bin/bash
+$ source run-saspark.sh
 ```
-You might choose to use other queues, such as `ser-par-10g-2`, if `ser-par-10g` is full.
 
-Once you're logged into the interactive shell, run the following script to start the standalone spark cluster:
+By default, this uses the `ser-par-10g` queue. If that queue is full, you might use, e.g., `ser-par-10g-4` with the `QUEUE` environment variable:
 ```
-$ source saspark-c5.sh
+$ QUEUE=ser-par-10g-4 source run-saspark.sh
 ```
-Importantly, you should run this command in a directory (1) where you have write privileges and (2) that is accessible to all nodes on the cluster, such as your /gss_gpfs_scratch or /scratch directories. (Your /home directory is usually a bad location, since NFS will suffer under the load.) This will allow all the worker processes on different machines to write their logs and scratch files to a common location, by default a random subdirectory called something like `tmp.XXXXX` in the current directory. After you stop the standalone cluster, as described below, you can remove this temporary directory.
 
-If you run this script with `source' as above, your environment will now contain the additional variable
+This command will create a temporary directory in `/gss_gpfs_scratch/<username>/tmp` for the spark workers to communicate.  You can delete it after the cluster is stopped.
+
+Your environment will now contain the additional variable
 ```
 SPARK_SUBMIT_ARGS=--master spark://compute-0-001:7077 --driver-memory 80G --executor-memory 40G --executor-cores 5
 ```
-which will be useful in invoking programs to connect to your cluster. The `--master` argument will be automatically set to whatever interactive machine you invoke it from.
+which will be useful in invoking programs to connect to your cluster.
 
-You can run `squeue` to see when your cluster nodes have started to run. For example
+You can run `squeue` to see how many of your cluster nodes have started to run. For example
 ```
 $ squeue
              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-            2425_1 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-001
-            2425_2 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-001
-            2425_3 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-001
-            2425_4 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-002
-            2425_5 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-002
-            2425_6 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-002
-            2425_7 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-003
-           2425_10 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-008
-           2425_11 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-008
-           2425_13 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-009
-           2425_14 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-009
-           2425_15 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-009
-           2425_16 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-010
-           2425_17 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-010
-           2425_18 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-010
-           2425_19 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-011
-           2425_20 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-011
-           2425_21 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-011
-           2425_22 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-012
-           2425_23 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-012
-           2425_24 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-012
-           2425_25 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-013
-           2425_26 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-013
-           2425_27 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-013
-           2425_28 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-014
-           2425_29 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-014
-           2425_30 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-014
-           2425_31 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-015
-           2425_32 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-015
-           2425_33 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-015
-           2425_34 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-016
-           2425_35 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-016
-           2425_36 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-016
-           2425_37 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-017
-           2425_38 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-017
-           2425_39 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-017
-           2425_40 ser-par-1  saspark  dasmith  R      43:27      1 compute-0-018
-              2344    ht-10g     bash  dasmith  R    1:13:25      1 compute-0-005
+        10304890_1 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-200
+        10304890_2 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-200
+        10304890_3 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-234
+        10304890_4 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-234
+        10304890_5 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-234
+        10304890_6 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-224
+        10304890_7 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-224
+        10304890_8 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-224
+        10304890_9 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-225
+       10304890_10 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-225
+       10304890_11 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-225
+       10304890_12 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-301
+       10304890_13 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-301
+       10304890_14 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-301
+       10304890_15 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-302
+       10304890_16 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-302
+       10304890_17 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-302
+          10304887 ser-par-1 saspark-  dasmith  R    1:34:41      1 compute-0-217
+       10304890_21 ser-par-1 saspark-  dasmith  R    1:32:00      1 compute-0-202
+       10304890_22 ser-par-1 saspark-  dasmith  R    1:32:00      1 compute-0-202
+       10304890_23 ser-par-1 saspark-  dasmith  R    1:32:00      1 compute-0-202
+       10304890_18 ser-par-1 saspark-  dasmith  R    1:32:59      1 compute-0-150
+       10304890_19 ser-par-1 saspark-  dasmith  R    1:32:59      1 compute-0-150
+       10304890_20 ser-par-1 saspark-  dasmith  R    1:32:59      1 compute-0-150
+       10304890_24 ser-par-1 saspark-  dasmith  R    1:19:31      1 compute-0-205
+       10304890_25 ser-par-1 saspark-  dasmith  R    1:19:31      1 compute-0-205
+       10304890_26 ser-par-1 saspark-  dasmith  R    1:19:31      1 compute-0-205
+       10304890_27 ser-par-1 saspark-  dasmith  R    1:12:19      1 compute-0-245
+       10304890_28 ser-par-1 saspark-  dasmith  R    1:12:19      1 compute-0-245
+       10304890_29 ser-par-1 saspark-  dasmith  R    1:12:19      1 compute-0-245
+       10304890_33 ser-par-1 saspark-  dasmith  R    1:04:47      1 compute-0-172
+       10304890_34 ser-par-1 saspark-  dasmith  R    1:04:47      1 compute-0-172
+       10304890_35 ser-par-1 saspark-  dasmith  R    1:04:47      1 compute-0-172
+       10304890_30 ser-par-1 saspark-  dasmith  R    1:05:39      1 compute-0-216
+       10304890_31 ser-par-1 saspark-  dasmith  R    1:05:39      1 compute-0-216
+       10304890_32 ser-par-1 saspark-  dasmith  R    1:05:39      1 compute-0-216
+       10304890_39 ser-par-1 saspark-  dasmith  R      54:24      1 compute-0-182
+       10304890_40 ser-par-1 saspark-  dasmith  R      54:24      1 compute-0-182
+       10304890_36 ser-par-1 saspark-  dasmith  R      55:48      1 compute-0-167
+       10304890_37 ser-par-1 saspark-  dasmith  R      55:48      1 compute-0-167
+       10304890_38 ser-par-1 saspark-  dasmith  R      55:48      1 compute-0-167
 ```
-By default, there are running on the `ser-par-10g` queue, which limits jobs to 24 hours.
+Note the lone job (here, 10304887) for the master node and the array job (here, 10304890) for the workers.  By default, workers run on the `ser-par-10g` queue, which limits jobs to 24 hours.
 
 ## Submitting jobs to the Spark cluster
 
-Once at least some workers are running&mdash;you don't need to wait for them all&mdash;you can submit jobs. For example, you could start up an interactive spark scala shell
+Once at least some workers are running&mdash;you don't need to wait for them all&mdash;you can submit jobs.  For example, you could start up an interactive spark scala shell
 ```
-$ spark-shell $SPARK_SUBMIT_ARGS
+$ srun --pty spark-shell $SPARK_SUBMIT_ARGS
 ```
 or python shell
 ```
-$ pyspark $SPARK_SUBMIT_ARGS
+$ srun --pty pyspark $SPARK_SUBMIT_ARGS
 ```
-(I should add something about R sessions here, as well.)
+or R shell
+```
+$ srun --pty sparkR $SPARK_SUBMIT_ARGS
+```
+
+I've prefixed these commands with `srun --pty` since they should also be run on compute nodes.  If it's hard to get resources allocated, you could also start up an interactive session with `srun --pty /bin/bash` and then run the interactive shells from there.
 
 For batch jobs, you'll use `spark-submit`, or some other script that wraps it. (For utility scripts such as `passim`, `vtrun`, or `pretty-cluster.sh`, see other documentation on this site.) In general, you can submit JVM classes, compiled from scala or java, like so:
 ```
-$ spark-submit $SPARK_SUBMIT_ARGS --class vtpassim.MetsAlto SRC_PATH/target/scala-2.10/vtpassim_2.10-0.1.0.jar other arguments
+$ sbatch -c 2 --wrap="spark-submit $SPARK_SUBMIT_ARGS --class vtpassim.MetsAlto SRC_PATH/target/scala-2.10/vtpassim_2.10-0.1.0.jar <other arguments>"
 ```
 
 To submit python scripts, you would run something like:
 ```
-$ spark-submit $SPARK_SUBMIT_ARGS script.py other arguments
+$ sbatch -c 2 --wrap="spark-submit $SPARK_SUBMIT_ARGS script.py <other arguments>"
 ```
+
+I've used `sbatch` since the driver programs for these jobs should run on compute nodes.  As with interactive jobs, you could also use `srun` to log into a compute node and then submit batch jobs from there.
 
 ## Shutting down your Spark cluster
 
-At present, you need to kill the master and the workers separately. Use the SLURM `scancel` command to kill the worker jobs. For instance, in the `squeue` listing above, the workers all shared job number 2425 in the first column. All you need to do is run `scancel 2425`.
+Use the Slurm `scancel` command to stop the worker and master nodes.  For instance, given the `squeue` listing above, you would run `scancel 10304890` to kill the workers and	`scancel 10304887` to kill the master.
 
-To kill the master, if you are still logged into the original interactive shell, you can run `jobs` to see local background jobs. For example:
-```
-$ jobs
-[1]+  Running                 "$sbin"/run-master.sh &
-```
-Simply run `kill %1` to kill it. If you've already logged out of the interactive shell, use `scancel` to kill the remaining process if necessary.
-
-Finally, you can remove the temporary `tmp.XXXXX` directory, located in the directory where you started the spark cluster, unless you want to refer to it for debugging.
+Finally, you can remove the temporary `tmp.XXXXX` directory located in `/gss_gpfs_scratch/<username>/tmp`, unless you want to refer to it for debugging.
