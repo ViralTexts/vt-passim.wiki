@@ -20,6 +20,12 @@ $ source run-saspark.sh
 
 This command will create a temporary directory in `/scratch/<username>/tmp` for the spark workers to communicate.  You can delete it after the cluster is stopped.
 
+By default, this will start a cluster with 40 worker processes, each with 5 CPUs, with 8GB of memory per CPU. For large-memory jobs, you might ask for fewer cores and more memory&mdash;e.g., for two CPUs per worker with 20GB each, you would say:
+```
+$ CORES=2 CMEM=20 source run-saspark.sh
+```
+You can also change the number of workers with the `WORKERS` variable.
+
 Your environment will now contain the additional variable that looks like
 ```
 SPARK_SUBMIT_ARGS=--master spark://c0145.discovery.neu.edu:7077 --driver-memory 80G --executor-memory 40G --executor-cores 5
