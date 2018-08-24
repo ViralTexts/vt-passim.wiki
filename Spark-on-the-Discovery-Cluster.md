@@ -10,13 +10,7 @@ $ export PATH=/home/dasmith/src/spark/bin:$PATH
 ```
 For convenience, you should put this line (without the `$` shell prompt) in `.bashrc` in your home directory. Also, put the following lines in your `.bashrc` to load required dependencies:
 ```
-module load gnu-4.4-compilers
-module load platform-mpi
-module load gnu-4.8.1-compilers
-module load fftw-3.3.3
-module load oracle_java_1.8u60
-module load hadoop-2.4.1
-module load slurm-14.11.8
+module load oracle_java/jdk1.8.0_181
 ```
 
 Then, start up a cluster of spark workers and a master node with:
@@ -24,66 +18,61 @@ Then, start up a cluster of spark workers and a master node with:
 $ source run-saspark.sh
 ```
 
-By default, this uses the `ser-par-10g` queue. If that queue is full, you might use, e.g., `ser-par-10g-4` with the `QUEUE` environment variable:
-```
-$ QUEUE=ser-par-10g-4 source run-saspark.sh
-```
+This command will create a temporary directory in `/scratch/<username>/tmp` for the spark workers to communicate.  You can delete it after the cluster is stopped.
 
-This command will create a temporary directory in `/gss_gpfs_scratch/<username>/tmp` for the spark workers to communicate.  You can delete it after the cluster is stopped.
-
-Your environment will now contain the additional variable
+Your environment will now contain the additional variable that looks like
 ```
-SPARK_SUBMIT_ARGS=--master spark://compute-0-001:7077 --driver-memory 80G --executor-memory 40G --executor-cores 5
+SPARK_SUBMIT_ARGS=--master spark://c0145.discovery.neu.edu:7077 --driver-memory 80G --executor-memory 40G --executor-cores 5
 ```
 which will be useful in invoking programs to connect to your cluster.
 
 You can run `squeue` to see how many of your cluster nodes have started to run. For example
 ```
-$ squeue
-             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-        10304890_1 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-200
-        10304890_2 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-200
-        10304890_3 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-234
-        10304890_4 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-234
-        10304890_5 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-234
-        10304890_6 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-224
-        10304890_7 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-224
-        10304890_8 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-224
-        10304890_9 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-225
-       10304890_10 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-225
-       10304890_11 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-225
-       10304890_12 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-301
-       10304890_13 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-301
-       10304890_14 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-301
-       10304890_15 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-302
-       10304890_16 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-302
-       10304890_17 ser-par-1 saspark-  dasmith  R    1:34:12      1 compute-0-302
-          10304887 ser-par-1 saspark-  dasmith  R    1:34:41      1 compute-0-217
-       10304890_21 ser-par-1 saspark-  dasmith  R    1:32:00      1 compute-0-202
-       10304890_22 ser-par-1 saspark-  dasmith  R    1:32:00      1 compute-0-202
-       10304890_23 ser-par-1 saspark-  dasmith  R    1:32:00      1 compute-0-202
-       10304890_18 ser-par-1 saspark-  dasmith  R    1:32:59      1 compute-0-150
-       10304890_19 ser-par-1 saspark-  dasmith  R    1:32:59      1 compute-0-150
-       10304890_20 ser-par-1 saspark-  dasmith  R    1:32:59      1 compute-0-150
-       10304890_24 ser-par-1 saspark-  dasmith  R    1:19:31      1 compute-0-205
-       10304890_25 ser-par-1 saspark-  dasmith  R    1:19:31      1 compute-0-205
-       10304890_26 ser-par-1 saspark-  dasmith  R    1:19:31      1 compute-0-205
-       10304890_27 ser-par-1 saspark-  dasmith  R    1:12:19      1 compute-0-245
-       10304890_28 ser-par-1 saspark-  dasmith  R    1:12:19      1 compute-0-245
-       10304890_29 ser-par-1 saspark-  dasmith  R    1:12:19      1 compute-0-245
-       10304890_33 ser-par-1 saspark-  dasmith  R    1:04:47      1 compute-0-172
-       10304890_34 ser-par-1 saspark-  dasmith  R    1:04:47      1 compute-0-172
-       10304890_35 ser-par-1 saspark-  dasmith  R    1:04:47      1 compute-0-172
-       10304890_30 ser-par-1 saspark-  dasmith  R    1:05:39      1 compute-0-216
-       10304890_31 ser-par-1 saspark-  dasmith  R    1:05:39      1 compute-0-216
-       10304890_32 ser-par-1 saspark-  dasmith  R    1:05:39      1 compute-0-216
-       10304890_39 ser-par-1 saspark-  dasmith  R      54:24      1 compute-0-182
-       10304890_40 ser-par-1 saspark-  dasmith  R      54:24      1 compute-0-182
-       10304890_36 ser-par-1 saspark-  dasmith  R      55:48      1 compute-0-167
-       10304890_37 ser-par-1 saspark-  dasmith  R      55:48      1 compute-0-167
-       10304890_38 ser-par-1 saspark-  dasmith  R      55:48      1 compute-0-167
+$ squeue -u dasmith
+       JOBID      PARTITION                         NAME     USER ST       TIME  NODES NODELIST(REASON)
+     43784_1        general               saspark-128109  dasmith  R    4:21:09      1 c0191
+     43784_2        general               saspark-128109  dasmith  R    4:21:09      1 c0197
+     43784_3        general               saspark-128109  dasmith  R    4:21:09      1 c0218
+     43784_4        general               saspark-128109  dasmith  R    4:21:09      1 c0220
+     43784_5        general               saspark-128109  dasmith  R    4:21:09      1 c0243
+     43784_6        general               saspark-128109  dasmith  R    4:21:09      1 c0280
+     43784_7        general               saspark-128109  dasmith  R    4:21:09      1 c0282
+     43784_8        general               saspark-128109  dasmith  R    4:21:09      1 c0288
+     43784_9        general               saspark-128109  dasmith  R    4:21:09      1 c0297
+    43784_10        general               saspark-128109  dasmith  R    4:21:09      1 c0203
+    43784_11        general               saspark-128109  dasmith  R    4:21:09      1 c0204
+    43784_12        general               saspark-128109  dasmith  R    4:21:09      1 c0206
+    43784_13        general               saspark-128109  dasmith  R    4:21:09      1 c0207
+    43784_14        general               saspark-128109  dasmith  R    4:21:09      1 c0270
+    43784_15        general               saspark-128109  dasmith  R    4:21:09      1 c0271
+    43784_16        general               saspark-128109  dasmith  R    4:21:09      1 c0274
+    43784_17        general               saspark-128109  dasmith  R    4:21:09      1 c0275
+    43784_18        general               saspark-128109  dasmith  R    4:21:09      1 c0291
+    43784_19        general               saspark-128109  dasmith  R    4:21:09      1 c0292
+    43784_20        general               saspark-128109  dasmith  R    4:21:09      1 c0728
+    43784_21        general               saspark-128109  dasmith  R    4:21:09      1 c0729
+    43784_22        general               saspark-128109  dasmith  R    4:21:09      1 c0108
+    43784_23        general               saspark-128109  dasmith  R    4:21:09      1 c0109
+    43784_24        general               saspark-128109  dasmith  R    4:21:09      1 c0110
+    43784_25        general               saspark-128109  dasmith  R    4:21:09      1 c0199
+    43784_26        general               saspark-128109  dasmith  R    4:21:09      1 c0200
+    43784_27        general               saspark-128109  dasmith  R    4:21:09      1 c0201
+    43784_28        general               saspark-128109  dasmith  R    4:21:09      1 c0304
+    43784_29        general               saspark-128109  dasmith  R    4:21:09      1 c0305
+    43784_30        general               saspark-128109  dasmith  R    4:21:09      1 c0306
+    43784_31        general               saspark-128109  dasmith  R    4:21:09      1 c0103
+    43784_32        general               saspark-128109  dasmith  R    4:21:09      1 c0104
+    43784_33        general               saspark-128109  dasmith  R    4:21:09      1 c0105
+    43784_34        general               saspark-128109  dasmith  R    4:21:09      1 c0106
+    43784_35        general               saspark-128109  dasmith  R    4:21:09      1 c0128
+    43784_36        general               saspark-128109  dasmith  R    4:21:09      1 c0129
+    43784_37        general               saspark-128109  dasmith  R    4:21:09      1 c0130
+    43784_38        general               saspark-128109  dasmith  R    4:21:09      1 c0131
+    43784_39        general               saspark-128109  dasmith  R    4:21:09      1 c0226
+    43784_40        general               saspark-128109  dasmith  R    4:21:09      1 c0227
+       43769        general               saspark-128109  dasmith  R    4:21:53      1 c0150
 ```
-Note the lone job (here, 10304887) for the master node and the array job (here, 10304890) for the workers.  By default, workers run on the `ser-par-10g` queue, which limits jobs to 24 hours.
+Note the lone job (here, 43769) for the master node and the array job (here, 43784) for the workers.  By default, workers run on the `general` queue, which limits jobs to 24 hours.
 
 ## Submitting jobs to the Spark cluster
 
@@ -116,6 +105,6 @@ I've used `sbatch` since the driver programs for these jobs should run on comput
 
 ## Shutting down your Spark cluster
 
-Use the Slurm `scancel` command to stop the worker and master nodes.  For instance, given the `squeue` listing above, you would run `scancel 10304890` to kill the workers and	`scancel 10304887` to kill the master.
+Use the Slurm `scancel` command to stop the worker and master nodes.  For instance, given the `squeue` listing above, you would run `scancel 43784 43769` to kill the workers and the master.
 
-Finally, you can remove the temporary `tmp.XXXXX` directory located in `/gss_gpfs_scratch/<username>/tmp`, unless you want to refer to it for debugging.
+Finally, you can remove the temporary `tmp.XXXXX` directory located in `/scratch/<username>/tmp`, unless you want to refer to it for debugging.
