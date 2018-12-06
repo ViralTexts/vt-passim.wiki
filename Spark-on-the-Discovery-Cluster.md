@@ -1,3 +1,4 @@
+
 We use [Apache Spark](https://spark.apache.org/) to run batch jobs and interactive exploration of large datasets.
 
 The [discovery cluster](http://www.northeastern.edu/rc/) run by Research Computing uses [Slurm](http://slurm.schedmd.com/). This page documents setting up a standalone Spark cluster.
@@ -8,7 +9,7 @@ The first step is to add the current spark executable to your path. I've created
 ```
 $ export PATH=/home/dasmith/src/spark/bin:$PATH
 ```
-For convenience, you should put this line (without the `$` shell prompt) in `.bashrc` in your home directory. Also, put the following lines in your `.bashrc` to load required dependencies:
+For convenience, you should put this line (without the `$` shell prompt) in `.bashrc` in your home directory. You can double-check that you have the right path by running `which pyspark`, `which sparkR`, etc.  Also, put the following lines in your `.bashrc` to load required dependencies:
 ```
 module load oracle_java/jdk1.8.0_181
 ```
@@ -84,18 +85,18 @@ Note the lone job (here, 43769) for the master node and the array job (here, 437
 
 Once at least some workers are running&mdash;you don't need to wait for them all&mdash;you can submit jobs.  For example, you could start up an interactive spark scala shell
 ```
-$ srun --pty spark-shell $SPARK_SUBMIT_ARGS
+$ srun --pty --mem=20G spark-shell $SPARK_SUBMIT_ARGS
 ```
 or python shell
 ```
-$ srun --pty pyspark $SPARK_SUBMIT_ARGS
+$ srun --pty --mem=20G pyspark $SPARK_SUBMIT_ARGS
 ```
 or R shell
 ```
-$ srun --pty sparkR $SPARK_SUBMIT_ARGS
+$ srun --pty --mem=20G sparkR $SPARK_SUBMIT_ARGS
 ```
 
-I've prefixed these commands with `srun --pty` since they should also be run on compute nodes.  If it's hard to get resources allocated, you could also start up an interactive session with `srun --pty /bin/bash` and then run the interactive shells from there.
+These commands are prefixed with with `srun --pty` since they should also be run on compute nodes. Allocating enough memory with `--mem=20G` is necessary on the latest slurm installation.  If it's hard to get resources allocated, you could also start up an interactive session with `srun --pty /bin/bash` and then run the interactive shells from there.
 
 For batch jobs, you'll use `spark-submit`, or some other script that wraps it. (For utility scripts such as `passim`, `vtrun`, or `pretty-cluster.sh`, see other documentation on this site.) In general, you can submit JVM classes, compiled from scala or java, like so:
 ```
