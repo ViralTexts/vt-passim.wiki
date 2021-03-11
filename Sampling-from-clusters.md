@@ -2,7 +2,7 @@ When exploring text reuse in all of Chronicling America, Trove, etc., there are 
 
 To get started, first make sure the `bin` directories for Apache Spark and this `vt-passim` repository are in your `PATH`. On discovery, you could do this by running this command or adding it to your `.bashrc` file:
 ```
-$ export PATH="$PATH:/home/dasmith/src/spark/bin:/home/dasmith/src/vt-passim/bin
+$ export PATH="$PATH:/home/dasmith/src/spark/bin:/home/dasmith/src/vt-passim/bin"
 ```
 
 Then, find some cluster output you want to sample from. This can be any cluster output from passim, but is usually nice to work with the “pretty” output that joins the text passages with newspaper metadata.  For now, let's go to `/home/dasmith/work/corpora/vt` and work with the data in `ca19-20210301-net.out/pretty.parquet`.
