@@ -7,7 +7,7 @@ $ export PATH="$PATH:/home/dasmith/src/spark/bin:/home/dasmith/src/vt-passim/bin
 
 Then, find some cluster output you want to sample from. This can be any cluster output from passim, but is usually nice to work with the “pretty” output that joins the text passages with newspaper metadata.  For now, let's go to `/home/dasmith/work/corpora/vt` and work with the data in `ca19-20210301-net.out/pretty.parquet`.
 
-Now let's look at the options for the cluster sampling script:
+Now run the following command to look at the options for the cluster sampling script:
 ```
 $ vtrun sample-clusters.py --help
 [lots of ugly spark stuff]
@@ -28,7 +28,7 @@ optional arguments:
                         Number of samples (default: 1000)
 ```
 
-This shows that by default, we will get one text from 1000 distinct clusters. (To be precise, we will get the data from one distinct newspaper issue from 1000 distinct clusters. If there is more than one passage from the same issue in a clusters, we'll get all of them.)  We can choose to get only 100 samples with the `--samples 100` argument.
+(This command has the ulterior side effect of downloading spark dependencies on the compute node.) The output shows that by default, we will get one text from 1000 distinct clusters. (To be precise, we will get the data from one distinct newspaper issue from 1000 distinct clusters. If there is more than one passage from the same issue in a clusters, we'll get all of them.)  We can choose to get only 100 samples with the `--samples 100` argument.
 
 By default, we're also sampling clusters that have at least 10 texts and less than 20% “boilerplate”. defined as reprinting between different issues of the same newspaper series.  This `--filter` argument is expressed as a query using the [SQL syntax here](http://spark.apache.org/docs/latest/api/sql/index.html).  If, for example, we wanted to sample only from texts that contained the word ‘recipe’, but still make sure that clusters had at least 10 texts and less than 20% boilerplate, we could use the `rlike` regular expression matching operator and wrap this query in double quotes:
 ```
