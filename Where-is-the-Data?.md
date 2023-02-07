@@ -2,27 +2,19 @@
 
 ## Original Data
 
-Describe locations of various corpora in `/proj/cssh/nulab/corpora`
+Describe locations of various corpora in `/work/proj_cssh/nulab/corpora` and `/work/nulab/corpora`.
 
 ## Metadata
 
-Some metadata `/proj/cssh/nulab/corpora/ViralTexts/meta/`
+Processed series-level metadata in JSON format is in `/scratch/dasmith/corpora/vt/meta`.  Most of hte non-Chronicling America metadata has been hand-corrected.  From the symbolic links in that directory, you can see that the manually maintained metadata files are in https://github.com/ViralTexts/vt-passim/tree/master/data/meta
 
 ## Imported data
 
-Say something about listing files with `hadoop fs -ls ...` and other HDFS commands.
+The processed newspaper data in parquet format is in `/scratch/dasmith/corpora/vt/serial`.
 
-Raw newspapers in `hdfs://discovery3:9000/user/dasmith/corpora/serial`.
-
-Nineteenth-century newspapers with deduplicated series in `hdfs://discovery3:9000/user/dasmith/corpora/c19-20161123.parquet`. The date is appended since changing the corpus will change clustering results.
+Snapshots of the nineteenth-centry data used as input to various processing runs are in directories named `/scratch/dasmith/corpora/vt/c19-*.parquet`.
 
 ## Clustering Output
 
-Latest output (with fixed Gale) in `hdfs://discovery3:9000/user/dasmith/runs/c19-20161201-a50-o08/out.parquet`
-
-The same, joined with metadata: `hdfs://discovery3:9000/user/dasmith/runs/c19-20161201-a50-o08/pretty.parquet`
-
-The same, in CSV format: `/home/dasmith/work/corpora/ca/c19-20161201-a50-o08/pretty.csv`
-
-
+Clustering output lives in directories named `/scratch/dasmith/corpora/vt/c19-*.out`.
 
