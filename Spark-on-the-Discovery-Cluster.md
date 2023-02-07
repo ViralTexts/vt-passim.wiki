@@ -27,7 +27,7 @@ $ CORES=2 CMEM=20 source run-saspark.sh
 ```
 You can also change the number of workers with the `WORKERS` variable.
 
-Your environment will now contain the additional variable that looks like
+Your environment will now contain the additional variable that looks something like
 ```
 SPARK_SUBMIT_ARGS=--master spark://c0145.discovery.neu.edu:7077 --driver-memory 80G --executor-memory 40G --executor-cores 5
 ```
