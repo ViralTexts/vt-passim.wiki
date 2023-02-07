@@ -110,6 +110,13 @@ $ sbatch -c 2 --wrap="spark-submit $SPARK_SUBMIT_ARGS script.py <other arguments
 
 I've used `sbatch` since the driver programs for these jobs should run on compute nodes.  As with interactive jobs, you could also use `srun` to log into a compute node and then submit batch jobs from there.
 
+If you include `vt-passim/bin` in your `PATH`, you can use `vtrun` as a shortcut to invoke scripts in `vt-passim/scripts`, like so:
+```
+$ srun --mem=20G vtrun script.py ...
+```
+
+The `vtrun` wrapper script checks `SPARK_SUBMIT_ARGS` so you don't have to add it explicitly.
+
 ## Shutting down your Spark cluster
 
 Use the Slurm `scancel` command to stop the worker and master nodes.  For instance, given the `squeue` listing above, you would run `scancel 43784 43769` to kill the workers and the master.
