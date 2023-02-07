@@ -34,7 +34,7 @@ While very few fields are required by passim, we may, as we suggested above, wis
 
 ### Page Region Annotations
 
-Documents may document their extent on physical pages with the `pages` field.  This is an array of `Page` regions with the following schema (here written in Scala):
+Documents may document their extent on physical pages with the `pages` field.  This field is an array of `Page` regions with the following schema (here written in Scala):
 ```
 case class Coords(x: Int, y: Int, w: Int, h: Int, b: Int)
 
