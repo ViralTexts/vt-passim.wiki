@@ -10,9 +10,13 @@ Processed series-level metadata in JSON format is in `/scratch/dasmith/corpora/v
 
 ## Imported data
 
-The processed newspaper data in parquet format is in `/scratch/dasmith/corpora/vt/serial`.
+The newspaper data imported from these various sources into a common parquet format is in `/scratch/dasmith/corpora/vt/serial`.
 
-Snapshots of the nineteenth-centry data used as input to various processing runs are in directories named `/scratch/dasmith/corpora/vt/c19-*.parquet`.
+Snapshots of the nineteenth-centry data used as input to _Viral Texts_ and other runs are in directories named `/scratch/dasmith/corpora/vt/c19-*.parquet`.
+
+Snapshots of the data for the _Virality of Racial Terror_ project are in directories named `/scratch/dasmith/corpora/vt/vrt-*.parquet` and span 1863&ndash;1922.
+
+These snapshots differ from the imported data in `serial` not only in their data-range restrictions but also in having copies of the same series on the same data deduplicated if they do not have different edition labels.1
 
 ## Clustering Output
 
