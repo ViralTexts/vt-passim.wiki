@@ -8,7 +8,7 @@ Passim takes as input a sequence of **documents** containing various fields.  So
 
 Different collections will be divided into documents in different ways.  The [Chronicling America](chroniclingamerica.loc.gov) collection is a series of pages, whereas the [Trove newspaper collection](trove.nla.gov.au/newspaper) is segmented into articles.  We have tried to use the most granular segmentation that allows documents to be *exchangeable*.
 
-Passim **requires** only two fields is a set of documents, `id` and `text`.  A document stores its unique identifier in `id` and its text contets in a sinle string in `text`.  The literal names of these fields may be changed from their defaults with the `--id` and `--text` command line options.
+Passim **requires** only two fields in a set of documents, `id` and `text`.  A document stores its unique identifier in `id` and its text contets in a sinle string in `text`.  The literal names of these fields may be changed from their defaults with the `--id` and `--text` command line options.
 
 If present, passim **interprets** a few other fields, including:
 * `date` if present is interpreted as a string and used to sort reprints in each output cluster.
