@@ -8,21 +8,20 @@ Passim takes as input a sequence of **documents** containing various fields.  So
 
 Different collections will be divided into documents in different ways.  The [Chronicling America](chroniclingamerica.loc.gov) collection is a series of pages, whereas the [Trove newspaper collection](trove.nla.gov.au/newspaper) is segmented into articles.  We have tried to use the most granular segmentation that allows documents to be *exchangeable*.
 
-Passim **requires** only two fields is a set of documents, each with a unique identifier `id` and some text in `text`.  The `text` field has XML semantics, so special characters such as ampersand and less-than should be escaped as entities `&amp;`, `&lt;`, and so on.  XML elements will be ignored by passim and passed through to the output.  The literal names of these fields may be changed from their defaults with the `--id` and `--text` command line options.
+Passim **requires** only two fields is a set of documents, `id` and `text`.  A document stores its unique identifier in `id` and its text contets in a sinle string in `text`.  The literal names of these fields may be changed from their defaults with the `--id` and `--text` command line options.
 
 If present, passim **interprets** a few other fields, including:
-* `series` groups documents with a similar source.  Passim will not align documents sharing the same series.  This allows you to avoid wading through repeated mastheads and advertisements in newspapers in the same series or running heads in the same book.  The name of this field may be changed with the `--group` command-line option.
 * `date` if present is interpreted as a string and used to sort reprints in each output cluster.
-* `pages` contains standoff markup to map spans in the `text` field to physical pages and regions on page images.  Passim uses this field to calculate the bounding box(es) of reprinted passages.  See the section on [Page Region Annotations](#page-region-annotations) below.
-* `locs` contains standoff markup to maps spans in the `text` field to locations in a canonical citation scheme such as Bible book, chapter, and verse, Stephanus pages of Plato, etc.
+* `pages` contains standoff markup that maps spans in the `text` field to physical pages and regions on page images.  Passim uses this field to calculate the bounding box(es) of reprinted passages.  See the section on [Page Region Annotations](#page-region-annotations) below.
+* `locs` contains standoff markup that maps spans in the `text` field to locations in a canonical citation scheme such as book, chapter, and verse in the Bible, or Stephanus pages of Plato.
 
 By convention, the `series` is often a prefix of the document `id`s contained in it.  This is not a requirement, however, and passim does not (unlike its early prototypes) interpret the internal structure of either field.
 
 Passim passes all other fields unchanged into the output.  If, for example, we are working with Trove, which has a `category` field with values like "Advertisement" and "News", then every passage in the output from Trove would have a `category` field.
 
-As we merge data from several sources, the number of fields in passim's input (and thus output) will tend to increased as we take the union of the fields in the constituent sources.  The Trove collection has `category`; the Gale collections have `altSource` (for a tagline indicating the exchange paper) and `heading` (for the headline); and so on.  If a field in passim's input or output is not mentioned in this document, it probably came from one of the source collections.
+As we merge data from several sources, the number of fields in passim's input (and thus output) will tend to increase as we take the union of the fields in the constituent sources.  The Trove collection has `category`; the Gale collections have `altSource` (for a tagline indicating the exchange paper) and `heading` (for the headline); and so on.  If a field in passim's input or output is not mentioned in this document, it probably came from one of the source collections.
 
-We should note that we might not want all available metadata to be attached to be carried along in the text corpus.  The place of publication of a newspaper, for example, more naturally belongs to a newspaper series as a whole&mdash;or, in unsettled times, to individual issues of that newspapers&mdash;than it does to each page or article.  We might therefore prefer to associate documents with foreign keys, such as `series` or `issue`, so that we can join passim's input, or output, with appropriate metadata as needed.
+We should note that we might not want all available metadata to be carried along in the text corpus.  The place of publication of a newspaper, for example, more naturally belongs to a newspaper series as a whole&mdash;or, in unsettled times, to individual issues of that newspapers&mdash;than it does to each page or article.  We might therefore prefer to associate documents with foreign keys, such as `series` or `issue`, so that we can join passim's input, or output, with appropriate metadata as needed.
 
 ### Conventional Structural Metadata for Newspapers
 
@@ -30,20 +29,18 @@ While very few fields are required by passim, we may, as we suggested above, wis
    * `issue`: All pages, or articles, in the same issue should share this key.  For consistency, this field is present even when the document is the whole issue, as for unsegmented magazine issues in the Making of America collection.
    * `seq`: This is an integer that allows us to recover the ordering of pages or articles within an issue.
    * `ed`: This field is a string the allows us to order multiple issues of the same newspaper on the same date.
-   * `series`: As noted above, all documents in the same newspaper series should share this key.  Library catalogs tend to be very "splitty", creating new series whenever a newspaper changes its title, e.g., by prepending "The" to its name.  In most cases, the precise granularity of series will not affect passim's output too drastically and can be explored after the fact.
+   * `series`: Documents in the same newspaper series should share this key.  Library catalogs tend to be very "splitty", creating new series whenever a newspaper changes its title, e.g., by prepending "The" to its name.  In most cases, the precise granularity of series will not affect passim's output too drastically and can be explored after the fact.
+   * `group`: In the _Viral Texts_ project, we use this field to group together newspaper series that succeed each other with only a simple change of name (without splitting and merging).
 
 ### Page Region Annotations
 
-Documents may document their extent on physical pages with the `pages` field.  This field is an array of `Page` regions with the following schema (here written in Scala):
+Documents may document the extent of text on physical pages with the `pages` field. This field is an array of page regions with the following schema (here written in the Data Description Language):
+
 ```
-case class Coords(x: Int, y: Int, w: Int, h: Int, b: Int)
-
-case class Region(start: Int, length: Int, coords: Coords)
-
-case class Page(id: String, seq: Int, width: Int, height: Int, dpi: Int, regions: Array[Region])
+ARRAY<STRUCT<id: STRING, iiif: STRING, seq: INT, width: INT, height: INT, dpi: INT, metsWidth: INT, metsHeight: INT, regions: ARRAY<STRUCT<start: INT, length: INT, coords: STRUCT<x: INT, y: INT, w: INT, h: INT, b: INT>>>>>
 ```
 
-The `start` and `length` fields in the `Region` record indicate character offsets into the document `text` field.x
+The `start` and `length` fields in the region records indicate character offsets into the document `text` field.
 
 ## Cluster Output
 
@@ -59,4 +56,4 @@ As noted above, passim passes many input fields unchanged into the output.  New 
    * `pages` is an array of pages and bounding boxes on those pages corresponding to the reused passage.
    * `locs` is an array of canonical citations corresponding to the reused passage.
 
-Since CSV files cannot portably represent nested arrays, we currently in postprocessing CSV for output select the _first_ entry in `pages` and flatten the bounding box to the fields `p1x`, `p1y`, `p1w`, and `p1h`, for the upper-left (x,y) position, width, and height.
+Since many downstream applications import CSV and CSV files cannot portably represent nested arrays, we currently in postprocessing CSV for output select the _first_ entry in `pages` and flatten the bounding box to the fields `p1x`, `p1y`, `p1w`, and `p1h`, for the upper-left (x,y) position, width, and height.
